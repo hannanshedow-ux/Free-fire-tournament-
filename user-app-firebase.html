@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DeepakTechMaster</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* SCREENSHOT / SCREEN RECORDING PROTECTION */
+        body { -webkit-user-select: none; -moz-user-select: none; user-select: none; }
+        * { -webkit-touch-callout: none; }
+        .video-container iframe { pointer-events: auto; }
+
+        :root {
+            --primary: #FF6B35;
+            --primary2: #FF8C42;
+            --grad: linear-gradient(135deg, #FF6B35 0%, #FF8C42 100%);
+            --dark: #1A1A2E;
+            --dark2: #16213E;
+            --dark3: #0F3460;
+            --accent: #E94560;
+            --bg: #F0F2F5;
+            --white: #fff;
+            --shadow: 0 8px 32px rgba(0,0,0,0.08);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins',sans-serif; -webkit-tap-highlight-color:transparent; }
+        body { background:var(--bg); color:#2D3436; padding-bottom:100px; }
+
+        /* SPLASH */
+        #splash { position:fixed; inset:0; background:linear-gradient(135deg,#1A1A2E,#16213E,#0F3460); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+        .splash-logo { width:90px; height:90px; background:var(--grad); border-radius:28px; display:flex; align-items:center; justify-content:center; font-size:2.2rem; font-weight:800; color:white; box-shadow:0 20px 60px rgba(255,107,53,0.5); animation:pop 0.8s cubic-bezier(0.175,0.885,0.32,1.275); }
+        @keyframes pop { from{transform:scale(0) rotate(-15deg);opacity:0;} to{transform:scale(1) rotate(0);opacity:1;} }
+        .splash-title { color:white; font-size:1.8rem; font-weight:800; margin-top:18px; }
+        .splash-sub { color:rgba(255,255,255,0.45); font-size:0.85rem; margin-top:5px; }
+        .splash-bar { width:180px; height:3px; background:rgba(255,255,255,0.1); border-radius:10px; margin-top:50px; overflow:hidden; }
+        .splash-fill { height:100%; background:var(--grad); animation:fillbar 2.2s ease forwards; }
+        @keyframes fillbar { from{width:0} to{width:100%} }
+
+        /* ══════════════════════════════════════
+           AUTH SCREEN — SIRF YAHI NAYA HAI
+        ══════════════════════════════════════ */
+        #auth-screen {
+            position:fixed; inset:0; background:var(--bg);
+            z-index:5000; display:none; flex-direction:column; overflow-y:auto;
+        }
+        .auth-top {
+            background:linear-gradient(135deg,#1A1A2E,#0F3460);
+            padding:60px 30px 50px; text-align:center; position:relative; overflow:hidden;
+        }
+        .auth-top::before { content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; background:rgba(255,107,53,0.12); border-radius:50%; }
+        .auth-top::after  { content:''; position:absolute; bottom:-80px; left:-40px; width:260px; height:260px; background:rgba(255,107,53,0.07); border-radius:50%; }
+        .auth-logo {
+            width:76px; height:76px; background:var(--grad); border-radius:22px;
+            display:flex; align-items:center; justify-content:center;
+            margin:0 auto 16px; font-size:1.9rem; font-weight:800; color:white;
+            box-shadow:0 15px 40px rgba(255,107,53,0.45); position:relative; z-index:1;
+        }
+        .auth-top h1 { color:white; font-size:1.6rem; font-weight:800; position:relative; z-index:1; }
+        .auth-top p  { color:rgba(255,255,255,0.45); font-size:0.82rem; margin-top:5px; position:relative; z-index:1; }
+
+        .auth-body { padding:28px 20px; flex:1; }
+
+        .auth-tabs { display:flex; background:white; border-radius:14px; padding:4px; margin-bottom:22px; box-shadow:var(--shadow); }
+        .auth-tab  { flex:1; text-align:center; padding:10px; border-radius:10px; font-weight:600; font-size:0.88rem; cursor:pointer; color:#aaa; transition:0.25s; }
+        .auth-tab.active { background:var(--grad); color:white; box-shadow:0 4px 12px rgba(255,107,53,0.3); }
+
+        .inp-wrap { position:relative; margin-bottom:13px; }
+        .inp-icon { position:absolute; left:15px; top:50%; transform:translateY(-50%); color:#bbb; font-size:0.9rem; }
+        .a-inp {
+            width:100%; background:#F8F9FE; border:2px solid transparent; color:#2D3436;
+            padding:14px 14px 14px 42px; border-radius:14px; outline:none;
+            font-size:0.93rem; font-weight:500; font-family:'Poppins',sans-serif; transition:0.3s;
+        }
+        .a-inp:focus { background:#fff; border-color:var(--primary); box-shadow:0 0 0 4px rgba(255,107,53,0.1); }
+        .a-inp::placeholder { color:#ccc; }
+
+        .a-btn {
+            width:100%; padding:15px; border-radius:16px; font-weight:700; cursor:pointer;
+            border:none; background:var(--grad); color:white; font-size:0.98rem;
+            font-family:'Poppins',sans-serif; box-shadow:0 8px 25px rgba(255,107,53,0.35);
+            transition:0.2s; margin-top:4px;
+        }
+        .a-btn:active { transform:scale(0.97); }
+
+        .auth-or { display:flex; align-items:center; gap:12px; margin:18px 0; }
+        .auth-or span { flex:1; height:1px; background:#E8E8E8; }
+        .auth-or p { color:#bbb; font-size:0.78rem; font-weight:500; }
+
+        .google-btn {
+            width:100%; padding:13px; border-radius:14px; font-weight:600; cursor:pointer;
+            border:2px solid #E8E8E8; background:white; color:#444; font-size:0.9rem;
+            font-family:'Poppins',sans-serif; display:flex; align-items:center;
+            justify-content:center; gap:10px; transition:0.2s;
+        }
+        .google-btn:active { transform:scale(0.97); }
+        .google-btn:hover  { border-color:var(--primary); }
+        .google-icon { width:20px; height:20px; }
+
+        .forgot-link { text-align:right; margin-bottom:14px; }
+        .forgot-link a { color:var(--primary); font-size:0.8rem; font-weight:600; cursor:pointer; text-decoration:none; }
+
+        .auth-err {
+            background:rgba(233,69,96,0.1); border:1px solid rgba(233,69,96,0.3);
+            border-radius:10px; padding:10px 14px; color:#E94560;
+            font-size:0.82rem; font-weight:600; margin-bottom:12px; display:none;
+        }
+        .auth-success {
+            background:rgba(0,184,148,0.1); border:1px solid rgba(0,184,148,0.3);
+            border-radius:10px; padding:10px 14px; color:#00B894;
+            font-size:0.82rem; font-weight:600; margin-bottom:12px; display:none;
+        }
+        /* ══════════════════════════════════════
+           AUTH SCREEN END
+        ══════════════════════════════════════ */
+
+        /* HEADER */
+        header { position:sticky; top:0; background:rgba(26,26,46,0.97); backdrop-filter:blur(20px); z-index:900; padding:12px 18px; display:flex; justify-content:space-between; align-items:center; }
+        .h-left { display:flex; align-items:center; gap:11px; }
+        .h-logo { width:38px; height:38px; background:var(--grad); border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:0.95rem; font-weight:800; color:white; }
+        .h-title { color:white; font-size:0.98rem; font-weight:700; }
+        .h-sub { color:rgba(255,255,255,0.4); font-size:0.72rem; }
+        .h-btn { width:38px; height:38px; background:rgba(255,255,255,0.08); border-radius:11px; display:flex; align-items:center; justify-content:center; cursor:pointer; position:relative; }
+        .h-btn i { color:rgba(255,255,255,0.8); font-size:1rem; }
+        #n-badge { width:8px; height:8px; background:var(--accent); border:2px solid #1A1A2E; border-radius:50%; position:absolute; top:7px; right:7px; display:none; }
+
+        /* SCREENS */
+        .screen { display:none; animation:fadeIn 0.3s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(6px);} to{opacity:1;transform:translateY(0);} }
+
+        /* HOME HERO */
+        .home-hero { background:linear-gradient(135deg,#1A1A2E,#0F3460); padding:20px 18px 28px; }
+        .greet { color:rgba(255,255,255,0.55); font-size:0.82rem; font-weight:500; }
+        .greet strong { color:white; font-size:1.2rem; display:block; margin-top:2px; }
+        .h-search { background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.14); border-radius:13px; padding:12px 15px; display:flex; align-items:center; gap:10px; margin-top:16px; cursor:pointer; }
+        .h-search i { color:rgba(255,255,255,0.45); }
+        .h-search span { color:rgba(255,255,255,0.4); font-size:0.88rem; font-weight:500; }
+        .stats-row { display:flex; gap:10px; margin-top:14px; }
+        .stat-box { flex:1; background:rgba(255,255,255,0.08); border-radius:12px; padding:10px; text-align:center; }
+        .stat-num { color:var(--primary2); font-weight:800; font-size:1.05rem; }
+        .stat-lbl { color:rgba(255,255,255,0.4); font-size:0.65rem; font-weight:500; margin-top:1px; }
+
+        /* BANNERS */
+        .banner-scroll { display:flex; gap:13px; overflow-x:auto; padding:20px 18px 8px; scrollbar-width:none; }
+        .banner-scroll::-webkit-scrollbar { display:none; }
+        .banner-card { min-width:82vw; height:165px; border-radius:18px; background-size:cover; background-position:center; box-shadow:0 10px 30px rgba(0,0,0,0.15); flex-shrink:0; position:relative; overflow:hidden; cursor:pointer; background-color:#1A1A2E; }
+        .banner-card::after { content:''; position:absolute; inset:0; background:linear-gradient(to top,rgba(0,0,0,0.5),transparent 55%); }
+        .banner-lbl { position:absolute; bottom:12px; left:13px; z-index:1; color:white; font-weight:700; font-size:0.88rem; }
+
+        /* SEC HEAD */
+        .sec-head { display:flex; justify-content:space-between; align-items:center; padding:18px 18px 10px; }
+        .sec-head h3 { font-size:1.02rem; font-weight:700; color:#1A1A2E; }
+        .sec-head span { font-size:0.78rem; color:var(--primary); font-weight:600; cursor:pointer; }
+
+        /* CHIPS */
+        .chip-con { overflow-x:auto; white-space:nowrap; padding:0 18px 12px; scrollbar-width:none; }
+        .chip-con::-webkit-scrollbar { display:none; }
+        .chip { background:white; padding:8px 16px; border-radius:25px; margin-right:8px; display:inline-block; cursor:pointer; font-size:0.8rem; font-weight:600; color:#636E72; box-shadow:0 3px 10px rgba(0,0,0,0.06); transition:0.2s; }
+        .chip.active { background:var(--grad); color:white; box-shadow:0 5px 18px rgba(255,107,53,0.35); }
+
+        /* COURSE CARD */
+        .c-card { background:white; border-radius:18px; margin-bottom:14px; overflow:hidden; box-shadow:var(--shadow); transition:transform 0.2s; cursor:pointer; }
+        .c-card:active { transform:scale(0.98); }
+        .c-thumb { width:100%; height:165px; object-fit:cover; background:linear-gradient(135deg,#1A1A2E,#0F3460); display:flex; align-items:center; justify-content:center; }
+        .c-body { padding:13px 15px 15px; }
+        .c-cat { display:inline-block; background:rgba(255,107,53,0.1); color:var(--primary); font-size:0.7rem; font-weight:700; padding:3px 9px; border-radius:20px; margin-bottom:6px; }
+        .c-title { font-size:0.95rem; font-weight:700; color:#1A1A2E; line-height:1.35; margin-bottom:10px; }
+        .c-foot { display:flex; justify-content:space-between; align-items:center; }
+        .c-price { font-size:1.1rem; font-weight:800; color:var(--primary); }
+        .c-buy { display:flex; align-items:center; gap:5px; background:var(--grad); color:white; font-size:0.76rem; font-weight:700; padding:7px 13px; border-radius:20px; cursor:pointer; border:none; font-family:'Poppins',sans-serif; }
+        .c-enrolled { display:flex; align-items:center; gap:5px; background:rgba(0,184,148,0.1); color:#00B894; font-size:0.76rem; font-weight:700; padding:7px 13px; border-radius:20px; }
+
+        /* STORE SEARCH */
+        .s-bar { position:relative; padding:14px 18px 5px; }
+        .s-bar i { position:absolute; left:32px; top:50%; transform:translateY(-15%); color:#bbb; }
+        .s-inp { width:100%; background:white; border:none; padding:13px 14px 13px 42px; border-radius:13px; font-family:'Poppins',sans-serif; font-size:0.88rem; font-weight:500; outline:none; box-shadow:var(--shadow); color:#2D3436; }
+
+        /* CHAT */
+        .chat-top { background:linear-gradient(135deg,#1A1A2E,#0F3460); padding:20px 18px; }
+        .chat-top h2 { color:white; font-weight:800; }
+        .chat-top p { color:rgba(255,255,255,0.45); font-size:0.8rem; margin-top:3px; }
+        .chat-card { margin:14px 18px; background:white; border-radius:16px; box-shadow:var(--shadow); overflow:hidden; }
+        .chat-item { display:flex; align-items:center; gap:13px; padding:15px 16px; border-bottom:1px solid #f5f5f5; cursor:pointer; transition:background 0.2s; }
+        .chat-item:last-child { border-bottom:none; }
+        .chat-item:active { background:#fafafa; }
+        .chat-av { width:46px; height:46px; border-radius:14px; background:var(--grad); display:flex; align-items:center; justify-content:center; font-size:1.1rem; color:white; flex-shrink:0; }
+        .chat-name { font-weight:700; font-size:0.92rem; color:#1A1A2E; }
+        .chat-prev { font-size:0.78rem; color:#aaa; margin-top:2px; }
+        .chat-time { font-size:0.7rem; color:#bbb; }
+
+        /* CHAT WINDOW */
+        #chat-win { position:fixed; inset:0; background:#F0F2F5; z-index:4000; display:none; flex-direction:column; }
+        .cw-head { background:linear-gradient(135deg,#1A1A2E,#0F3460); padding:13px 18px; display:flex; align-items:center; gap:12px; }
+        .cw-back { color:rgba(255,255,255,0.8); font-size:1.15rem; cursor:pointer; padding:4px; }
+        .cw-av { width:36px; height:36px; border-radius:11px; background:var(--grad); display:flex; align-items:center; justify-content:center; color:white; font-size:0.95rem; }
+        .cw-name { color:white; font-weight:700; font-size:0.92rem; }
+        .cw-status { color:rgba(255,255,255,0.45); font-size:0.7rem; }
+        .cw-msgs { flex:1; overflow-y:auto; padding:14px; display:flex; flex-direction:column; gap:9px; }
+        .msg { max-width:78%; padding:11px 14px; border-radius:16px; font-size:0.86rem; font-weight:500; line-height:1.5; }
+        .msg-in { background:white; color:#1A1A2E; border-radius:16px 16px 16px 4px; box-shadow:0 2px 10px rgba(0,0,0,0.06); align-self:flex-start; }
+        .msg-out { background:var(--grad); color:white; border-radius:16px 16px 4px 16px; align-self:flex-end; }
+        .msg-time { font-size:0.63rem; opacity:0.6; margin-top:3px; }
+        .cw-bar { padding:10px 13px; background:white; display:flex; gap:9px; align-items:center; border-top:1px solid #f0f0f0; }
+        .cw-inp { flex:1; background:#F0F2F5; border:none; border-radius:13px; padding:11px 14px; font-family:'Poppins',sans-serif; font-size:0.86rem; outline:none; font-weight:500; resize:none; max-height:90px; }
+        .cw-send { width:42px; height:42px; background:var(--grad); border:none; border-radius:13px; cursor:pointer; display:flex; align-items:center; justify-content:center; flex-shrink:0; transition:0.2s; }
+        .cw-send:active { transform:scale(0.93); }
+        .cw-send i { color:white; font-size:0.95rem; }
+
+        /* LIVE */
+        .live-top { background:linear-gradient(135deg,#1A1A2E,#0F3460); padding:20px 18px; }
+        .live-top h2 { color:white; font-weight:800; }
+        .live-top p { color:rgba(255,255,255,0.45); font-size:0.8rem; margin-top:3px; }
+        .live-card { background:white; border-radius:16px; margin:13px 18px; box-shadow:var(--shadow); overflow:hidden; cursor:pointer; transition:0.2s; }
+        .live-card:active { transform:scale(0.98); }
+        .live-thumb-box { width:100%; height:155px; background:linear-gradient(135deg,#1A1A2E,#0F3460); display:flex; align-items:center; justify-content:center; position:relative; background-size:cover; background-position:center; }
+        .live-badge { position:absolute; top:10px; left:10px; background:var(--accent); color:white; font-size:0.68rem; font-weight:800; padding:4px 10px; border-radius:20px; display:flex; align-items:center; gap:5px; }
+        .live-dot { width:6px; height:6px; background:white; border-radius:50%; animation:blink 1s infinite; }
+        @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+        .live-body { padding:13px 15px; }
+        .live-title { font-weight:700; color:#1A1A2E; font-size:0.92rem; }
+        .live-meta { color:#aaa; font-size:0.76rem; margin-top:4px; }
+        .empty-state { text-align:center; padding:55px 20px; color:#ccc; }
+        .empty-state i { font-size:2.8rem; display:block; margin-bottom:11px; }
+        .empty-state p { font-size:0.88rem; }
+
+        /* NOTIF */
+        .notif-top { background:linear-gradient(135deg,#1A1A2E,#0F3460); padding:20px 18px; }
+        .notif-top h2 { color:white; font-weight:800; }
+        .notif-item { padding:14px 17px; border-bottom:1px solid #f5f5f5; display:flex; gap:12px; align-items:flex-start; background:white; }
+        .notif-item.new { background:rgba(255,107,53,0.04); border-left:3px solid var(--primary); }
+        .notif-ic { width:40px; height:40px; border-radius:12px; background:rgba(255,107,53,0.1); color:var(--primary); display:flex; align-items:center; justify-content:center; font-size:1.05rem; flex-shrink:0; }
+        .notif-msg { font-weight:600; color:#1A1A2E; font-size:0.86rem; line-height:1.4; }
+        .notif-t { font-size:0.7rem; color:#bbb; margin-top:4px; }
+
+        /* PROFILE */
+        .prof-top { background:linear-gradient(135deg,#1A1A2E,#0F3460); padding:25px 18px 40px; text-align:center; }
+        .prof-av { width:82px; height:82px; border-radius:24px; background:var(--grad); display:flex; align-items:center; justify-content:center; margin:0 auto; font-size:2rem; color:white; box-shadow:0 10px 35px rgba(255,107,53,0.4); }
+        .prof-name { color:white; font-size:1.2rem; font-weight:800; margin-top:13px; }
+        .prof-email { color:rgba(255,255,255,0.4); font-size:0.78rem; margin-top:3px; }
+        .prof-edit { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.1); color:rgba(255,255,255,0.75); border:none; border-radius:20px; padding:7px 16px; font-family:'Poppins',sans-serif; font-size:0.78rem; font-weight:600; cursor:pointer; margin-top:13px; }
+        .prof-body { padding:0 16px; margin-top:-18px; }
+        .prof-stats { display:flex; background:white; border-radius:16px; box-shadow:var(--shadow); padding:16px; margin-bottom:18px; }
+        .ps { flex:1; text-align:center; }
+        .ps-num { font-size:1.35rem; font-weight:800; color:#1A1A2E; }
+        .ps-lbl { font-size:0.68rem; color:#aaa; font-weight:500; margin-top:1px; }
+        .ps + .ps { border-left:1px solid #f0f0f0; }
+        .menu-card { background:white; border-radius:16px; box-shadow:var(--shadow); overflow:hidden; margin-bottom:12px; }
+        .menu-row { display:flex; align-items:center; justify-content:space-between; padding:15px 16px; border-bottom:1px solid #f8f8f8; cursor:pointer; transition:background 0.2s; }
+        .menu-row:last-child { border-bottom:none; }
+        .menu-row:active { background:#fafafa; }
+        .menu-lft { display:flex; align-items:center; gap:12px; }
+        .m-ic { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:0.9rem; color:white; }
+        .ic-o { background:var(--grad); }
+        .ic-g { background:linear-gradient(135deg,#00B894,#00CEC9); }
+        .ic-d { background:linear-gradient(135deg,#1A1A2E,#0F3460); }
+        .ic-r { background:linear-gradient(135deg,#E94560,#c0392b); }
+        .m-label { font-weight:600; font-size:0.9rem; color:#1A1A2E; }
+        .m-sub { font-size:0.7rem; color:#aaa; margin-top:1px; }
+        .m-arr { color:#ddd; font-size:0.82rem; }
+
+        /* MY COURSE ITEM */
+        .my-c { background:white; border-radius:14px; padding:13px 15px; display:flex; gap:12px; align-items:center; margin-bottom:10px; box-shadow:var(--shadow); cursor:pointer; transition:0.2s; }
+        .my-c:active { transform:scale(0.98); }
+        .my-thumb { width:52px; height:52px; border-radius:12px; object-fit:cover; background:linear-gradient(135deg,#1A1A2E,#0F3460); flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+        .my-title { font-weight:700; font-size:0.86rem; color:#1A1A2E; }
+        .my-prog { height:3px; background:#f0f0f0; border-radius:10px; margin-top:7px; overflow:hidden; }
+        .my-bar { height:100%; background:var(--grad); border-radius:10px; width:35%; }
+
+        /* BOTTOM NAV */
+        .nav-bar { position:fixed; bottom:13px; left:13px; right:13px; height:66px; background:rgba(26,26,46,0.97); backdrop-filter:blur(20px); display:none; justify-content:space-around; align-items:center; border-radius:22px; box-shadow:0 15px 50px rgba(0,0,0,0.25); z-index:1000; }
+        .nav-ic { color:rgba(255,255,255,0.28); display:flex; flex-direction:column; align-items:center; gap:2px; cursor:pointer; padding:7px 13px; border-radius:13px; transition:0.2s; position:relative; }
+        .nav-ic.active { color:var(--primary); background:rgba(255,107,53,0.12); }
+        .nav-ic i { font-size:1.2rem; }
+        .nav-txt { font-size:0.63rem; font-weight:600; }
+        .nav-dot { width:5px; height:5px; background:var(--accent); border-radius:50%; position:absolute; top:6px; right:8px; display:none; }
+
+        /* TOAST */
+        .toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%); background:#1A1A2E; color:white; padding:11px 22px; border-radius:30px; font-size:0.82rem; font-weight:600; z-index:9000; opacity:0; transition:0.3s; pointer-events:none; white-space:nowrap; }
+        .toast.show { opacity:1; bottom:100px; }
+
+        /* FORGOT PASSWORD MODAL */
+        .modal-bg { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:6000; display:none; align-items:flex-end; justify-content:center; backdrop-filter:blur(4px); }
+        .modal-bg.open { display:flex; }
+        .modal-sheet { background:white; border-radius:24px 24px 0 0; padding:28px 22px 36px; width:100%; max-width:480px; animation:slideUp 0.3s ease; }
+        @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+        .modal-handle { width:36px; height:4px; background:#E8E8E8; border-radius:2px; margin:0 auto 22px; }
+        .modal-title { font-size:1.1rem; font-weight:800; color:#1A1A2E; margin-bottom:6px; }
+        .modal-sub { font-size:0.82rem; color:#aaa; margin-bottom:20px; }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     SPLASH SCREEN
+════════════════════════════════ -->
+<div id="splash">
+    <div class="splash-logo">D</div>
+    <div class="splash-title">DeepakTechMaster</div>
+    <div class="splash-sub">Learn · Build · Grow</div>
+    <div class="splash-bar"><div class="splash-fill"></div></div>
+</div>
+
+<!-- ════════════════════════════════
+     AUTH SCREEN  ← SIRF YAHI NAYA
+════════════════════════════════ -->
+<div id="auth-screen">
+    <div class="auth-top">
+        <div class="auth-logo">D</div>
+        <h1>DeepakTechMaster</h1>
+        <p>Apni tech journey shuru karein aaj se 🚀</p>
+    </div>
+    <div class="auth-body">
+
+        <!-- TABS -->
+        <div class="auth-tabs">
+            <div class="auth-tab active" id="tab-login" onclick="authTab('login')">Login</div>
+            <div class="auth-tab" id="tab-register" onclick="authTab('register')">Register</div>
+        </div>
+
+        <!-- ERROR / SUCCESS -->
+        <div class="auth-err" id="auth-err"></div>
+        <div class="auth-success" id="auth-ok"></div>
+
+        <!-- ── LOGIN FORM ── -->
+        <div id="form-login">
+            <div class="inp-wrap">
+                <i class="fa fa-envelope inp-icon"></i>
+                <input class="a-inp" type="email" id="l-email" placeholder="Email address">
+            </div>
+            <div class="inp-wrap">
+                <i class="fa fa-lock inp-icon"></i>
+                <input class="a-inp" type="password" id="l-pass" placeholder="Password">
+            </div>
+            <div class="forgot-link">
+                <a onclick="openForgot()">Forgot Password?</a>
+            </div>
+            <button class="a-btn" onclick="doLogin()">Login Karein &nbsp;<i class="fa fa-arrow-right"></i></button>
+            <div class="auth-or"><span></span><p>ya</p><span></span></div>
+            <button class="google-btn" onclick="doGoogle()">
+                <svg class="google-icon" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Google se Login Karein
+            </button>
+        </div>
+
+        <!-- ── REGISTER FORM ── -->
+        <div id="form-register" style="display:none">
+            <div class="inp-wrap">
+                <i class="fa fa-user inp-icon"></i>
+                <input class="a-inp" type="text" id="r-name" placeholder="Aapka pura naam">
+            </div>
+            <div class="inp-wrap">
+                <i class="fa fa-envelope inp-icon"></i>
+                <input class="a-inp" type="email" id="r-email" placeholder="Email address">
+            </div>
+            <div class="inp-wrap">
+                <i class="fa fa-lock inp-icon"></i>
+                <input class="a-inp" type="password" id="r-pass" placeholder="Password (8+ characters)">
+            </div>
+            <div class="inp-wrap">
+                <i class="fa fa-lock inp-icon"></i>
+                <input class="a-inp" type="password" id="r-pass2" placeholder="Password dobara likhein">
+            </div>
+            <button class="a-btn" onclick="doRegister()">Account Banayein &nbsp;<i class="fa fa-user-plus"></i></button>
+            <div class="auth-or"><span></span><p>ya</p><span></span></div>
+            <button class="google-btn" onclick="doGoogle()">
+                <svg class="google-icon" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                </svg>
+                Google se Register Karein
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- Forgot Password Modal -->
+<div class="modal-bg" id="forgot-modal">
+    <div class="modal-sheet">
+        <div class="modal-handle"></div>
+        <div class="modal-title">🔑 Password Reset</div>
+        <div class="modal-sub">Email dalein, hum reset link bhejenge</div>
+        <div class="inp-wrap">
+            <i class="fa fa-envelope inp-icon"></i>
+            <input class="a-inp" type="email" id="forgot-email" placeholder="Aapka email">
+        </div>
+        <button class="a-btn" onclick="doForgot()" style="margin-top:8px;">Reset Link Bhejein</button>
+        <button class="a-btn" onclick="closeForgot()" style="background:transparent;color:#aaa;box-shadow:none;margin-top:10px;">Cancel</button>
+    </div>
+</div>
+
+<!-- ════════════════════════════════
+     MAIN APP  (aapka original code)
+════════════════════════════════ -->
+<div id="main-app" style="display:none">
+
+    <!-- HEADER -->
+    <header>
+        <div class="h-left">
+            <div class="h-logo">D</div>
+            <div>
+                <div class="h-title">DeepakTechMaster</div>
+                <div class="h-sub" id="h-user-sub">Welcome back!</div>
+            </div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <div class="h-btn" onclick="goScreen('notif')">
+                <i class="fa fa-bell"></i>
+                <div id="n-badge"></div>
+            </div>
+            <div class="h-btn" onclick="goScreen('profile')" id="h-avatar" style="background:var(--grad);font-weight:800;font-size:0.88rem;color:white;">D</div>
+        </div>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <div id="sc-home" class="screen">
+        <div class="home-hero">
+            <div class="greet">Namaskar 👋<strong id="greet-name">Student!</strong></div>
+            <div class="h-search"><i class="fa fa-search"></i><span>Koi course dhundein...</span></div>
+            <div class="stats-row">
+                <div class="stat-box"><div class="stat-num">24+</div><div class="stat-lbl">Courses</div></div>
+                <div class="stat-box"><div class="stat-num">5K+</div><div class="stat-lbl">Students</div></div>
+                <div class="stat-box"><div class="stat-num">4.9⭐</div><div class="stat-lbl">Rating</div></div>
+            </div>
+        </div>
+
+        <div class="banner-scroll">
+            <div class="banner-card" style="background:linear-gradient(135deg,#1A1A2E,#0F3460);">
+                <div style="padding:22px;position:relative;z-index:1;">
+                    <div style="color:rgba(255,255,255,0.6);font-size:0.78rem;font-weight:600;">🔥 Most Popular</div>
+                    <div style="color:white;font-size:1rem;font-weight:800;margin-top:6px;line-height:1.35;">JavaScript Mastery<br>Zero to Hero</div>
+                    <div style="background:var(--grad);color:white;font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:20px;display:inline-block;margin-top:12px;">Free Enroll →</div>
+                </div>
+                <div class="banner-lbl"></div>
+            </div>
+            <div class="banner-card" style="background:linear-gradient(135deg,#0F3460,#533483);">
+                <div style="padding:22px;position:relative;z-index:1;">
+                    <div style="color:rgba(255,255,255,0.6);font-size:0.78rem;font-weight:600;">⚛️ New Launch</div>
+                    <div style="color:white;font-size:1rem;font-weight:800;margin-top:6px;line-height:1.35;">React Complete<br>2024 Edition</div>
+                    <div style="background:var(--grad);color:white;font-size:0.75rem;font-weight:700;padding:6px 14px;border-radius:20px;display:inline-block;margin-top:12px;">₹499 Only →</div>
+                </div>
+                <div class="banner-lbl"></div>
+            </div>
+        </div>
+
+        <div class="sec-head"><h3>Categories</h3><span>All</span></div>
+        <div class="chip-con">
+            <div class="chip active" onclick="chipClick(this)">All</div>
+            <div class="chip" onclick="chipClick(this)">Web Dev</div>
+            <div class="chip" onclick="chipClick(this)">Python</div>
+            <div class="chip" onclick="chipClick(this)">Design</div>
+            <div class="chip" onclick="chipClick(this)">Data Science</div>
+            <div class="chip" onclick="chipClick(this)">App Dev</div>
+        </div>
+
+        <div class="sec-head"><h3>🔥 Trending Courses</h3><span>See All</span></div>
+        <div style="padding:0 18px;">
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa-brands fa-js" style="font-size:3rem;color:#F7DF1E;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Web Dev</div>
+                    <div class="c-title">JavaScript Mastery — Complete Course 2024</div>
+                    <div class="c-foot">
+                        <div class="c-price">FREE</div>
+                        <button class="c-buy"><i class="fa fa-play"></i> Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa-brands fa-react" style="font-size:3rem;color:#61DBFB;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Web Dev</div>
+                    <div class="c-title">React Complete Guide — Hooks & Redux</div>
+                    <div class="c-foot">
+                        <div class="c-price">₹499</div>
+                        <button class="c-buy"><i class="fa fa-cart-shopping"></i> Buy Now</button>
+                    </div>
+                </div>
+            </div>
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa-brands fa-python" style="font-size:3rem;color:#3776AB;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Python</div>
+                    <div class="c-title">Python Programming Zero to Hero</div>
+                    <div class="c-foot">
+                        <div class="c-price">FREE</div>
+                        <button class="c-buy"><i class="fa fa-play"></i> Enroll Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STORE SCREEN -->
+    <div id="sc-store" class="screen">
+        <div class="home-hero" style="padding-bottom:20px;">
+            <div class="greet"><strong>Course Store 🛒</strong></div>
+        </div>
+        <div class="s-bar"><i class="fa fa-search"></i><input class="s-inp" placeholder="Course ya topic dhundein..."></div>
+        <div class="chip-con" style="padding-top:12px;">
+            <div class="chip active" onclick="chipClick(this)">All</div>
+            <div class="chip" onclick="chipClick(this)">Free</div>
+            <div class="chip" onclick="chipClick(this)">Paid</div>
+            <div class="chip" onclick="chipClick(this)">Web Dev</div>
+            <div class="chip" onclick="chipClick(this)">Python</div>
+        </div>
+        <div style="padding:0 18px;">
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa-brands fa-js" style="font-size:3rem;color:#F7DF1E;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Web Dev</div>
+                    <div class="c-title">JavaScript Mastery</div>
+                    <div class="c-foot"><div class="c-price">FREE</div><button class="c-buy">Enroll Now</button></div>
+                </div>
+            </div>
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa-brands fa-react" style="font-size:3rem;color:#61DBFB;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Web Dev</div>
+                    <div class="c-title">React Complete Guide</div>
+                    <div class="c-foot"><div class="c-price">₹499</div><button class="c-buy">Buy Now</button></div>
+                </div>
+            </div>
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa-brands fa-python" style="font-size:3rem;color:#3776AB;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Python</div>
+                    <div class="c-title">Python Zero to Hero</div>
+                    <div class="c-foot"><div class="c-price">FREE</div><button class="c-buy">Enroll Now</button></div>
+                </div>
+            </div>
+            <div class="c-card">
+                <div class="c-thumb"><i class="fa fa-database" style="font-size:3rem;color:#E94560;"></i></div>
+                <div class="c-body">
+                    <div class="c-cat">Data Science</div>
+                    <div class="c-title">Data Science with Python</div>
+                    <div class="c-foot"><div class="c-price">₹999</div><button class="c-buy">Buy Now</button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MY COURSES SCREEN -->
+    <div id="sc-mycourse" class="screen">
+        <div class="home-hero" style="padding-bottom:20px;">
+            <div class="greet"><strong>Mere Courses 📚</strong></div>
+        </div>
+        <div style="padding:16px 18px;">
+            <div class="my-c">
+                <div class="my-thumb"><i class="fa-brands fa-js" style="color:#F7DF1E;font-size:1.3rem;"></i></div>
+                <div style="flex:1;">
+                    <div class="my-title">JavaScript Mastery</div>
+                    <div style="font-size:0.72rem;color:#aaa;margin-top:2px;">32 lectures • 18h 40m</div>
+                    <div class="my-prog"><div class="my-bar" style="width:65%"></div></div>
+                    <div style="font-size:0.7rem;color:#aaa;margin-top:4px;">65% complete</div>
+                </div>
+            </div>
+            <div class="my-c">
+                <div class="my-thumb"><i class="fa-brands fa-react" style="color:#61DBFB;font-size:1.3rem;"></i></div>
+                <div style="flex:1;">
+                    <div class="my-title">React Complete Guide</div>
+                    <div style="font-size:0.72rem;color:#aaa;margin-top:2px;">45 lectures • 24h 20m</div>
+                    <div class="my-prog"><div class="my-bar" style="width:30%"></div></div>
+                    <div style="font-size:0.7rem;color:#aaa;margin-top:4px;">30% complete</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHAT SCREEN -->
+    <div id="sc-chat" class="screen">
+        <div class="chat-top">
+            <h2>Messages 💬</h2>
+            <p>Instructors se baat karein</p>
+        </div>
+        <div class="chat-card">
+            <div class="chat-item" onclick="openChat('Deepak Sir','🎓')">
+                <div class="chat-av">🎓</div>
+                <div style="flex:1;">
+                    <div class="chat-name">Deepak Sir</div>
+                    <div class="chat-prev">Kal ka class 8 baje hoga...</div>
+                </div>
+                <div class="chat-time">2m ago</div>
+            </div>
+            <div class="chat-item" onclick="openChat('Support Team','🛠️')">
+                <div class="chat-av">🛠️</div>
+                <div style="flex:1;">
+                    <div class="chat-name">Support Team</div>
+                    <div class="chat-prev">Aapka issue resolve ho gaya</div>
+                </div>
+                <div class="chat-time">1h ago</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIVE SCREEN -->
+    <div id="sc-live" class="screen">
+        <div class="live-top">
+            <h2>Live Classes 🔴</h2>
+            <p>Real-time sessions join karein</p>
+        </div>
+        <div class="live-card">
+            <div class="live-thumb-box" style="background:linear-gradient(135deg,#1A1A2E,#0F3460);">
+                <div class="live-badge"><div class="live-dot"></div> LIVE</div>
+                <i class="fa-brands fa-js" style="font-size:3rem;color:#F7DF1E;"></i>
+            </div>
+            <div class="live-body">
+                <div class="live-title">JavaScript Advanced Concepts — Live Q&A</div>
+                <div class="live-meta">Deepak Sir • 234 watching</div>
+            </div>
+        </div>
+        <div class="live-card">
+            <div class="live-thumb-box" style="background:linear-gradient(135deg,#0F3460,#533483);">
+                <div class="live-badge" style="background:#aaa;"><div class="live-dot" style="background:#555;"></div> SOON</div>
+                <i class="fa-brands fa-react" style="font-size:3rem;color:#61DBFB;"></i>
+            </div>
+            <div class="live-body">
+                <div class="live-title">React Hooks — Deep Dive</div>
+                <div class="live-meta">Starts at 8:00 PM today</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION SCREEN -->
+    <div id="sc-notif" class="screen">
+        <div class="notif-top"><h2>Notifications 🔔</h2></div>
+        <div class="notif-item new">
+            <div class="notif-ic"><i class="fa fa-play"></i></div>
+            <div><div class="notif-msg">New lecture added: Async/Await in JavaScript</div><div class="notif-t">2 hours ago</div></div>
+        </div>
+        <div class="notif-item new">
+            <div class="notif-ic"><i class="fa fa-video"></i></div>
+            <div><div class="notif-msg">Live class starting in 30 minutes!</div><div class="notif-t">Today, 7:30 PM</div></div>
+        </div>
+        <div class="notif-item">
+            <div class="notif-ic"><i class="fa fa-star"></i></div>
+            <div><div class="notif-msg">Congratulations! You completed 50% of JS course</div><div class="notif-t">Yesterday</div></div>
+        </div>
+    </div>
+
+    <!-- PROFILE SCREEN -->
+    <div id="sc-profile" class="screen">
+        <div class="prof-top">
+            <div class="prof-av" id="prof-av-txt">D</div>
+            <div class="prof-name" id="prof-name-txt">Loading...</div>
+            <div class="prof-email" id="prof-email-txt">...</div>
+            <button class="prof-edit"><i class="fa fa-pen"></i> Edit Profile</button>
+        </div>
+        <div class="prof-body">
+            <div class="prof-stats">
+                <div class="ps"><div class="ps-num">2</div><div class="ps-lbl">Courses</div></div>
+                <div class="ps"><div class="ps-num">65%</div><div class="ps-lbl">Progress</div></div>
+                <div class="ps"><div class="ps-num">4.9⭐</div><div class="ps-lbl">Rating</div></div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-row"><div class="menu-lft"><div class="m-ic ic-o"><i class="fa fa-book-open"></i></div><div><div class="m-label">My Courses</div><div class="m-sub">2 enrolled</div></div></div><i class="fa fa-chevron-right m-arr"></i></div>
+                <div class="menu-row"><div class="menu-lft"><div class="m-ic ic-g"><i class="fa fa-certificate"></i></div><div><div class="m-label">Certificates</div><div class="m-sub">1 earned</div></div></div><i class="fa fa-chevron-right m-arr"></i></div>
+                <div class="menu-row"><div class="menu-lft"><div class="m-ic ic-d"><i class="fa fa-bell"></i></div><div><div class="m-label">Notifications</div><div class="m-sub">Manage alerts</div></div></div><i class="fa fa-chevron-right m-arr"></i></div>
+            </div>
+            <div class="menu-card">
+                <div class="menu-row" onclick="doLogout()"><div class="menu-lft"><div class="m-ic ic-r"><i class="fa fa-right-from-bracket"></i></div><div><div class="m-label">Logout</div><div class="m-sub">Account se bahar jaayein</div></div></div><i class="fa fa-chevron-right m-arr"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAV -->
+    <div class="nav-bar" id="nav-bar">
+        <div class="nav-ic active" id="nav-home" onclick="goScreen('home')"><i class="fa fa-house"></i><div class="nav-txt">Home</div></div>
+        <div class="nav-ic" id="nav-store" onclick="goScreen('store')"><i class="fa fa-store"></i><div class="nav-txt">Store</div></div>
+        <div class="nav-ic" id="nav-mycourse" onclick="goScreen('mycourse')"><i class="fa fa-book"></i><div class="nav-txt">My Courses</div></div>
+        <div class="nav-ic" id="nav-live" onclick="goScreen('live')"><i class="fa fa-circle-play"></i><div class="nav-txt">Live</div></div>
+        <div class="nav-ic" id="nav-chat" onclick="goScreen('chat')"><div class="nav-dot" id="chat-dot" style="display:block;"></div><i class="fa fa-message"></i><div class="nav-txt">Chat</div></div>
+    </div>
+
+</div>
+
+<!-- CHAT WINDOW -->
+<div id="chat-win" style="display:none;flex-direction:column;">
+    <div class="cw-head">
+        <span class="cw-back" onclick="closeChat()"><i class="fa fa-arrow-left"></i></span>
+        <div class="cw-av" id="cw-av">🎓</div>
+        <div><div class="cw-name" id="cw-name">Deepak Sir</div><div class="cw-status">Online</div></div>
+    </div>
+    <div class="cw-msgs" id="cw-msgs">
+        <div class="msg msg-in">Namaskar! Koi question hai? <div class="msg-time">10:30 AM</div></div>
+        <div class="msg msg-out">Sir, async/await samajh nahi aaya <div class="msg-time">10:31 AM</div></div>
+        <div class="msg msg-in">Bilkul samjha dunga! Kal ka live class dekho <div class="msg-time">10:32 AM</div></div>
+    </div>
+    <div class="cw-bar">
+        <textarea class="cw-inp" id="cw-inp" placeholder="Message likhein..." rows="1"></textarea>
+        <button class="cw-send" onclick="sendMsg()"><i class="fa fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script type="module">
+// ════════════════════════════════
+// FIREBASE CONFIG
+// ════════════════════════════════
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword,
+         signInWithPopup, GoogleAuthProvider, signOut, sendPasswordResetEmail,
+         onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, getDocs,
+         onSnapshot, orderBy, query } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAu_aZYidMmiNGLG7f0Y-DLZF_abQ_1u3w",
+  authDomain: "free-fire-tournament-74366.firebaseapp.com",
+  databaseURL: "https://free-fire-tournament-74366-default-rtdb.firebaseio.com",
+  projectId: "free-fire-tournament-74366",
+  storageBucket: "free-fire-tournament-74366.firebasestorage.app",
+  messagingSenderId: "634280201472",
+  appId: "1:634280201472:web:068d6b30f440cd7f9cf7e5"
+};
+
+const app        = initializeApp(firebaseConfig);
+const auth       = getAuth(app);
+const db         = getFirestore(app);
+const googleProvider = new GoogleAuthProvider();
+
+// ════════════════════════════════
+// USER STATE
+// ════════════════════════════════
+let currentUser = null;
+
+// ════════════════════════════════
+// SPLASH → AUTH (Firebase check)
+// ════════════════════════════════
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('splash').style.opacity = '0';
+        document.getElementById('splash').style.transition = '0.5s';
+        setTimeout(() => {
+            document.getElementById('splash').style.display = 'none';
+        }, 500);
+    }, 2400);
+});
+
+// Firebase auto login check
+onAuthStateChanged(auth, async (user) => {
+    if (user) {
+        const userDoc = await getDoc(doc(db, 'users', user.uid));
+        if (userDoc.exists()) {
+            currentUser = { uid: user.uid, ...userDoc.data() };
+        } else {
+            currentUser = { uid: user.uid, name: user.displayName || user.email.split('@')[0], email: user.email };
+        }
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('splash').style.display = 'none';
+        enterApp();
+        loadCoursesFromFirebase();
+    } else {
+        document.getElementById('splash').style.display = 'none';
+        showAuth();
+    }
+});
+
+function showAuth() {
+    document.getElementById('auth-screen').style.display = 'flex';
+}
+
+// ════════════════════════════════
+// AUTH TABS
+// ════════════════════════════════
+function authTab(t) {
+    document.getElementById('tab-login').classList.toggle('active', t === 'login');
+    document.getElementById('tab-register').classList.toggle('active', t === 'register');
+    document.getElementById('form-login').style.display    = t === 'login'    ? 'block' : 'none';
+    document.getElementById('form-register').style.display = t === 'register' ? 'block' : 'none';
+    clearAuthMsg();
+}
+window.authTab = authTab;
+
+function showErr(msg)  { const e = document.getElementById('auth-err');  e.textContent = msg; e.style.display = 'block'; document.getElementById('auth-ok').style.display  = 'none'; }
+function showOk(msg)   { const e = document.getElementById('auth-ok');   e.textContent = msg; e.style.display = 'block'; document.getElementById('auth-err').style.display = 'none'; }
+function clearAuthMsg(){ document.getElementById('auth-err').style.display = 'none'; document.getElementById('auth-ok').style.display = 'none'; }
+
+// ════════════════════════════════
+// LOGIN — FIREBASE
+// ════════════════════════════════
+async function doLogin() {
+    const email = document.getElementById('l-email').value.trim();
+    const pass  = document.getElementById('l-pass').value;
+    if (!email || !pass)      { showErr('⚠️ Email aur password bharo!'); return; }
+    if (!email.includes('@')) { showErr('⚠️ Valid email dalein!'); return; }
+    showOk('🔄 Login ho raha hai...');
+    try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        // onAuthStateChanged handle karega
+    } catch(e) {
+        let msg = '❌ Login failed!';
+        if (e.code === 'auth/user-not-found')  msg = '❌ Email registered nahi hai!';
+        if (e.code === 'auth/wrong-password')  msg = '❌ Password galat hai!';
+        if (e.code === 'auth/invalid-email')   msg = '❌ Valid email dalein!';
+        if (e.code === 'auth/too-many-requests') msg = '❌ Bahut zyada attempts! Baad mein try karo.';
+        showErr(msg);
+    }
+}
+window.doLogin = doLogin;
+
+// ════════════════════════════════
+// REGISTER — FIREBASE
+// ════════════════════════════════
+async function doRegister() {
+    const name  = document.getElementById('r-name').value.trim();
+    const email = document.getElementById('r-email').value.trim();
+    const pass  = document.getElementById('r-pass').value;
+    const pass2 = document.getElementById('r-pass2').value;
+    if (!name || !email || !pass || !pass2) { showErr('⚠️ Sab fields bharo!'); return; }
+    if (!email.includes('@'))               { showErr('⚠️ Valid email dalein!'); return; }
+    if (pass.length < 8)                    { showErr('⚠️ Password 8+ characters hona chahiye!'); return; }
+    if (pass !== pass2)                     { showErr('⚠️ Dono passwords same hone chahiye!'); return; }
+    showOk('🔄 Account ban raha hai...');
+    try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        // Firestore mein user save karo
+        await setDoc(doc(db, 'users', cred.user.uid), {
+            name, email, role: 'student',
+            enrolledCourses: [],
+            createdAt: new Date().toISOString()
+        });
+        showOk('🎉 Account ban gaya! Welcome ' + name + '!');
+        // onAuthStateChanged handle karega
+    } catch(e) {
+        let msg = '❌ Registration failed!';
+        if (e.code === 'auth/email-already-in-use') msg = '❌ Email pehle se registered hai!';
+        if (e.code === 'auth/weak-password')        msg = '❌ Password weak hai! 8+ characters use karo.';
+        if (e.code === 'auth/invalid-email')        msg = '❌ Valid email dalein!';
+        showErr(msg);
+    }
+}
+window.doRegister = doRegister;
+
+// ════════════════════════════════
+// GOOGLE LOGIN — FIREBASE
+// ════════════════════════════════
+async function doGoogle() {
+    showOk('🔄 Google se login ho raha hai...');
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+        const user = result.user;
+        // Check karo user already hai ya nahi
+        const userDoc = await getDoc(doc(db, 'users', user.uid));
+        if (!userDoc.exists()) {
+            await setDoc(doc(db, 'users', user.uid), {
+                name: user.displayName || 'Google User',
+                email: user.email,
+                role: 'student',
+                enrolledCourses: [],
+                createdAt: new Date().toISOString()
+            });
+        }
+        // onAuthStateChanged handle karega
+    } catch(e) {
+        if (e.code !== 'auth/popup-closed-by-user') {
+            showErr('❌ Google login failed! Try again.');
+        }
+    }
+}
+window.doGoogle = doGoogle;
+
+// ════════════════════════════════
+// FORGOT PASSWORD — FIREBASE
+// ════════════════════════════════
+function openForgot()  { document.getElementById('forgot-modal').classList.add('open'); }
+function closeForgot() { document.getElementById('forgot-modal').classList.remove('open'); }
+async function doForgot() {
+    const email = document.getElementById('forgot-email').value.trim();
+    if (!email || !email.includes('@')) { showToast('⚠️ Valid email dalein!'); return; }
+    try {
+        await sendPasswordResetEmail(auth, email);
+        closeForgot();
+        showToast('📧 Reset link bhej diya gaya! Email check karo.');
+    } catch(e) {
+        showToast('❌ Email nahi mila! Check karo.');
+    }
+}
+window.openForgot  = openForgot;
+window.closeForgot = closeForgot;
+window.doForgot    = doForgot;
+
+// ════════════════════════════════
+// ENTER APP
+// ════════════════════════════════
+function enterApp() {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+    document.getElementById('nav-bar').style.display  = 'flex';
+    const initial = (currentUser.name || 'U')[0].toUpperCase();
+    document.getElementById('h-avatar').textContent       = initial;
+    document.getElementById('prof-av-txt').textContent    = initial;
+    document.getElementById('prof-name-txt').textContent  = currentUser.name || 'Student';
+    document.getElementById('prof-email-txt').textContent = currentUser.email || '';
+    document.getElementById('greet-name').textContent     = (currentUser.name || 'Student').split(' ')[0] + '!';
+    document.getElementById('h-user-sub').textContent     = 'Welcome back, ' + (currentUser.name || 'Student').split(' ')[0] + '!';
+    goScreen('home');
+    document.getElementById('n-badge').style.display = 'block';
+}
+
+// ════════════════════════════════
+// LOAD COURSES FROM FIREBASE
+// ════════════════════════════════
+async function loadCoursesFromFirebase() {
+    try {
+        const snapshot = await getDocs(collection(db, 'courses'));
+        if (!snapshot.empty) {
+            // Courses firebase se load ho jayenge
+            // Abhi default data rahega — admin se courses add honge
+        }
+    } catch(e) { console.log('Courses load error:', e); }
+}
+
+// ════════════════════════════════
+// LOGOUT — FIREBASE
+// ════════════════════════════════
+async function doLogout() {
+    try {
+        await signOut(auth);
+        currentUser = null;
+        document.getElementById('main-app').style.display = 'none';
+        document.getElementById('nav-bar').style.display  = 'none';
+        showAuth();
+        showToast('👋 Logout ho gaye!');
+    } catch(e) { showToast('❌ Logout mein error!'); }
+}
+window.doLogout = doLogout;
+
+// ════════════════════════════════
+// SCREEN NAVIGATION
+// ════════════════════════════════
+function goScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+    document.querySelectorAll('.nav-ic').forEach(n => n.classList.remove('active'));
+    const sc = document.getElementById('sc-' + id);
+    if (sc) { sc.style.display = 'block'; sc.style.animation = 'none'; void sc.offsetWidth; sc.style.animation = ''; }
+    const nav = document.getElementById('nav-' + id);
+    if (nav) nav.classList.add('active');
+    window.scrollTo(0,0);
+}
+window.goScreen = goScreen;
+
+// ════════════════════════════════
+// CHIP CLICK
+// ════════════════════════════════
+function chipClick(el) {
+    el.closest('.chip-con').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+}
+window.chipClick = chipClick;
+
+// ════════════════════════════════
+// CHAT
+// ════════════════════════════════
+function openChat(name, av) {
+    document.getElementById('cw-name').textContent = name;
+    document.getElementById('cw-av').textContent   = av;
+    document.getElementById('chat-win').style.display = 'flex';
+    document.getElementById('chat-dot').style.display = 'none';
+}
+function closeChat() { document.getElementById('chat-win').style.display = 'none'; }
+function sendMsg() {
+    const inp = document.getElementById('cw-inp');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const msgs = document.getElementById('cw-msgs');
+    const d = new Date();
+    const t = d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');
+    const div = document.createElement('div');
+    div.className = 'msg msg-out';
+    div.innerHTML = txt + '<div class="msg-time">' + t + '</div>';
+    msgs.appendChild(div);
+    inp.value = '';
+    msgs.scrollTop = msgs.scrollHeight;
+    setTimeout(() => {
+        const rep = document.createElement('div');
+        rep.className = 'msg msg-in';
+        rep.innerHTML = 'Theek hai, jald reply karunga! 😊<div class="msg-time">' + t + '</div>';
+        msgs.appendChild(rep);
+        msgs.scrollTop = msgs.scrollHeight;
+    }, 1200);
+}
+window.openChat  = openChat;
+window.closeChat = closeChat;
+window.sendMsg   = sendMsg;
+
+// ════════════════════════════════
+// TOAST
+// ════════════════════════════════
+function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+}
+window.showToast = showToast;
+</script>
+</body>
+</html>
